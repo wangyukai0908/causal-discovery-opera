@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\makeatletter\newcommand{\inputtab}[1]{\@@input #1 }\makeatother
+\graphicspath{{../code/figures/}}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[capitalize,noabbrev]{cleveref}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\Pa}{\mathrm{Pa}}
+\newcommand{\MB}{\mathrm{MB}}
+
+\icmltitlerunning{High-Dimensional Causal Discovery}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Performance Boundaries and Scale Sensitivity\\in High-Dimensional Causal Discovery}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Affiliation}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+\icmlkeywords{causal discovery, structure learning, high dimension, scale sensitivity, varsortability}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/related}
+\input{sections/problem}
+\input{sections/boundary}
+\input{sections/scale}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+% Flush main-text floats before the disclosure and references.
+\clearpage
+\input{sections/ai_usage}
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\onecolumn
+\appendix
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\input{sections/appendix}
+
+\end{document}

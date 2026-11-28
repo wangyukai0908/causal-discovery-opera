@@ -1,0 +1,16 @@
+# Python 3.13 (tested); CPU only
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.1
+matplotlib==3.11.2
+networkx==3.7
+igraph==1.0.0
+joblib==1.6.0
+causal-learn==0.1.4.8
+dagma==1.1.1
+gcastle==1.0.4
+rdata==1.1.0
+# torch is only needed for GOLEM / DAGMA-MLP; CPU wheel:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch

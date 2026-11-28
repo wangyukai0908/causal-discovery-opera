@@ -1,0 +1,30 @@
+\section{Measuring Performance Boundaries}
+\label{sec:boundary}
+
+This section asks: under the data regime of \cref{sec:problem} (linear Gaussian, raw scale, fixed $n{=}1000$) and a 1800 CPU-second budget, at what $d$ each method fails and why. \cref{tab:scale} reports skeleton SHD, skeleton F1, and CPU time for $d{=}100,200,500$; \cref{fig:scale} shows curves for $d{=}10$--$500$. We use skeleton metrics here because early main-grid runs did not store estimated graphs, so CPDAG-SHD cannot be computed retrospectively; directional comparisons appear in the paired experiments of \cref{sec:scale}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_scale.pdf}
+\caption{Normalized literature SHD, skeleton F1, and CPU time vs.\ $d$ on ER2 (top) and SF2 (bottom) ($n{=}1000$, raw scale). Only runs that finished within budget are plotted; error bars are sample std; dashed line marks the 1800\,s budget. $d{=}500$ uses seeds 0--2 only.}
+\label{fig:scale}
+\end{figure*}
+
+\subsection{Three Failure Modes}
+
+\textbf{Compute exhausted first.} On ER2 at $d{=}100$, GES times out in 3 of 5 runs (the 2 finished runs have skeleton F1 $0.83$); at $d{=}200$ it times out on both ER2 and SF2. GOLEM takes about 500\,s for $d{\le}100$ and times out at $d{=}200$. NOTEARS needs 326\,s at ER2 $d{=}100$; at $d{=}200$ it finishes 3 of 5 runs ($1579\pm216$\,s) and times out twice, finishes all SF2 $d{=}200$ runs ($452\pm158$\,s), and times out at $d{=}500$ on both graphs. DirectLiNGAM needs about 468\,s at $d{=}200$ and times out at $d{=}500$. DAGMA's CPU time grows about $6$--$8\times$ from $d{=}100$ to $d{=}200$; at $d{=}500$ it finishes 2 of 3 runs on ER2 and SF2 (about 1393\,s and 1151\,s) with one timeout each. BOSS finishes all three ER2 $d{=}500$ runs ($684\pm166$\,s, skeleton F1 $0.99$) but times out on SF2 $d{=}500$ (including one pre-monitor completion at 2368\,s CPU, counted as timeout). Notably, NOTEARS, GOLEM, and DAGMA still have skeleton F1 above $0.92$ before timing out---their frontier is computational, not statistical---whereas GES is already weak before timeout (skeleton F1 $0.69$--$0.83$ at $d{=}100$).
+
+\textbf{Statistical efficiency drops.} PC is fast (about 59\,s on ER2 $d{=}200$) but skeleton F1 is only $0.70$--$0.75$, worse on SF2 ($0.60$ at $d{=}200$; $0.56\pm0.03$ on 2 of 3 finished runs at $d{=}500$). On ER2 $d{=}500$ only one run finishes (skeleton F1 $0.76$) and two time out. PC runs many CI tests with fixed error rates; bad deletions propagate, and strong faithfulness is harder in high dimension~\citep{uhler2013geometry}. DirectLiNGAM is not identifiable under Gaussian noise (skeleton F1 $0.45$--$0.52$). Disjoint Part-DAGMA loses cross-block edges: skeleton F1 falls to $0.70$ at $d{=}50$, $0.44$--$0.45$ at $d{=}200$, and $0.34$--$0.40$ at $d{=}500$.
+
+\textbf{Dependence on data scale.} Under our generative model, raw-scale varsortability is $0.96$--$1.00$ across settings (mean $0.990$ on ER2 and $0.998$ on SF2 at $d{=}200$). Variance-only SortnRegress already reaches skeleton F1 $0.93$ at $d{=}200$. Thus much directional information on raw-scale simulations lives in marginal variances. \cref{sec:scale} tests this with paired experiments.
+
+\subsection{Other Axes}
+\label{sec:otherdim}
+The boundaries above use $n{=}1000$, mean degree 4, Gaussian noise, and linear mechanisms. We also vary density, sample size, noise, and functional form, and push $d$ to 1000.
+
+On denser graphs PC's skeleton accuracy drops further and several baselines hit the budget. With fixed $n/d{=}5$, PC's SHD still grows with $d$, while GES and GOLEM still time out at $d{=}100$. DirectLiNGAM improves under non-Gaussian noise; under nonlinearity, DAGMA-MLP is best in low dimension. Details for density, sample size, noise, and nonlinearity are in Appendix~\ref{app:boundary}.
+
+\textbf{$d{=}1000$ (E1b).} With a 3600 CPU-second budget on ER2/SF2, $n{=}1000$, we schedule PC, BOSS, DAGMA, SortnRegress, and OPERA with three seeds each (30 tasks). Only SortnRegress finishes all six runs (about 365\,s): CPDAG-SHD $2105.7\pm121.1$ and skeleton F1 $0.658\pm0.016$ on ER2; $1646.3\pm22.3$ and $0.704\pm0.002$ on SF2. The other four methods never finish within budget (10 timeouts, 14 skips). At $d{=}1000$, $n{=}1000$, and a one-hour budget, only the cheapest variance-sorting probe completes---and poorly. This cell is the right end of the measured frontier.
+
+\subsection{Summary}
+Under $n{=}1000$, mean degree 4, raw-scale linear Gaussian data, and 1800 CPU seconds: GES and GOLEM time out at $d{=}200$; NOTEARS times out in 2 of 5 ER2 $d{=}200$ runs; DAGMA and BOSS still deliver skeleton F1 about $0.99$ in 1--3 minutes at $d{=}200$, and approach or exceed the budget at $d{=}500$ (BOSS finishes only on ER2); PC reaches $d{=}500$ but skeleton quality is already weak at $d{=}100$; disjoint partitioning loses many cross-block edges. Raising the budget to 3600\,s and $d$ to 1000 still leaves those scalable methods unfinished---only SortnRegress returns a weak result. These numbers depend on budget and data regime and should not be read as intrinsic method limits.

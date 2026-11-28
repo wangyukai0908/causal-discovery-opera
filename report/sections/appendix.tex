@@ -1,0 +1,140 @@
+\section{Supplementary Experiments on Performance Boundaries}
+\label{app:boundary}
+
+\begin{table}[!htbp]
+\centering
+\caption{Main grid E1: ER2 / SF2 linear Gaussian data (original scale, $n=1000$). Each cell reports skeleton SHD$\downarrow$, skeleton F1$\uparrow$, and single-thread CPU seconds as mean$\pm$sample std.\ (ddof=1). $d\le200$: 5 seeds; $d=500$: 3 seeds (0--2). Superscript $a/b$: $a$ of $b$ planned runs completed; ``$c$ TO'': $c$ timeouts; ``TO'': all runs terminated at 1800 CPU seconds (including 3 pre-monitoring runs that exceeded budget); ``NR'': skipped because a smaller $d$ under the same setting already timed out.}
+\label{tab:scale}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+& \multicolumn{3}{c}{$d=100$} & \multicolumn{3}{c}{$d=200$} & \multicolumn{3}{c}{$d=500$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & Skel.\ SHD & Skel.\ F1 & CPU(s) & Skel.\ SHD & Skel.\ F1 & CPU(s) & Skel.\ SHD & Skel.\ F1 & CPU(s) \\
+\inputtab{../code/tables/rep_scale.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.79\textwidth]{fig_samples.pdf}
+\caption{Top: fixed $d=100$, varying sample size $n$ (E3, ER2; $n=1000$ points from the first 3 E1 seeds). Bottom: fixed $n/d=5$, varying $d$ (E3b, ER2; $n=5d$). Left: normalized SHD; right: CPU time; dashed line at 900s budget. Only budget-completing runs are shown; error bars are sample std.\ dev.}
+\label{fig:samples}
+\end{figure}
+
+\subsection{Graph Density, Sample Size, Noise, and Nonlinearity}
+
+\textbf{Graph density (E2).} On ER graphs, $d=100$, $n=1000$, 900s budget, we compare $k=1$ vs.\ $k=4$ ($k=2$ from the first 3 E1 seeds). On sparse ER1 most methods do well; OPERA SHD is 0, BOSS $0.7\pm0.6$. On dense ER4, PC skeleton F1 drops to $0.32$, Part-DAGMA to $0.28$, and GES, NOTEARS, and GOLEM time out; OPERA ($3.0\pm5.2$), BOSS ($12.3\pm12.0$), and DAGMA ($37.7\pm21.6$) still finish in budget.
+
+\textbf{Fixed $d$, varying $n$ (E3), and fixed $n/d$ curves (E3b).} \cref{fig:samples} shows both curves. E3 fixes $d=100$ and varies $n$ (900s budget). At $n=50$ ($n<d$), OPERA and SortnRegress SHD rise to about 980, DAGMA to 343, GOLEM to 638; BOSS is more stable at $39.7\pm20.4$. DirectLiNGAM errors on all 6 runs at $n=50$ and $n=100$ (implementation cannot handle $n\le p$); we record failures rather than timeouts. At $n=200$ OPERA SHD drops to $4.3\pm2.3$; at $n=2000$ it is 0. GES times out for $n\le500$ and completes at $n=2000$ with skeleton F1 $0.879\pm0.024$.
+
+E3b sets $n=5d$ and reruns ER2 for $d\in\{20,50,100,200\}$ at the same budget. Even with $n$ growing linearly in $d$, PC SHD still increases with $d$ ($29.7$, $60.3$, $102.3$, $188.3$), though skeleton F1 improves slightly (0.56 to 0.76). GES and GOLEM time out at $d=100$; NOTEARS and DirectLiNGAM at $d=200$. OPERA stays near perfect on this line (CPDAG-SHD $1.0$, $0.7$, $3.0$, $0.0$); DAGMA and BOSS also retain good accuracy. Thus proportional sample growth does not automatically push ``compute-limited'' methods in \cref{fig:scale} to larger $d$; PC's statistical error also accumulates with variable count.
+
+\textbf{Noise distribution (E4).} On ER2, $d=50$, we replace Gaussian noise with exponential, Gumbel, or uniform (900s budget; all 3 seeds complete). PC, continuous-optimization methods, and SortnRegress behave similarly to the Gaussian case. DirectLiNGAM SHD is $143.0\pm17.7$ under Gaussian noise and 0 under all three non-Gaussian noises, consistent with identifiability theory. OPERA is also 0 under non-Gaussian noise (vs.\ $2.3\pm4.0$ under Gaussian).
+
+\textbf{Nonlinear mechanisms (E6).} On random-MLP SEM, ER2, $d\in\{10,20,50\}$ (1800s budget), linear methods are mediocre (skeleton F1 roughly 0.40--0.80) with little separation. Nonlinear DAGMA-MLP is clearly better: at $d=10$, CPDAG-SHD $5.7\pm4.2$, skeleton F1 $0.86$; at $d=20$, $5.0\pm3.5$ and $0.94$; all three runs time out at $d=50$. OPERA has no advantage in this setting.
+
+\clearpage
+
+\section{Paired Results on Scale Sensitivity}
+
+\begin{table}[!htbp]
+\centering
+\caption{Strict directed SHD$\downarrow$ (undirected edges counted as errors) and single-thread CPU seconds on $d=200$ paired experiments. BOSS outputs a CPDAG; roughly 40 of its strict directed SHD errors are undirected edges.}
+\label{tab:verifydir}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l cc cc cc cc}
+\toprule
+& \multicolumn{2}{c}{ER2 orig.\ } & \multicolumn{2}{c}{ER2 std.\ } & \multicolumn{2}{c}{SF2 orig.\ } & \multicolumn{2}{c}{SF2 std.\ } \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Strict dir.\ SHD & CPU(s) & Strict dir.\ SHD & CPU(s) & Strict dir.\ SHD & CPU(s) & Strict dir.\ SHD & CPU(s) \\
+\midrule
+\inputtab{../code/tables/rep_verify200_dir.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Paired verification E\_verify ($d=500$, $n=1000$, seeds 0--2, mean$\pm$sample std.). Each cell: CPDAG-SHD$\downarrow$ and skeleton F1$\uparrow$. BOSS and DAGMA time out in some cells; annotations follow \cref{tab:scale}.}
+\label{tab:verify500}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l cc cc cc cc}
+\toprule
+& \multicolumn{2}{c}{ER2 orig.\ } & \multicolumn{2}{c}{ER2 std.\ } & \multicolumn{2}{c}{SF2 orig.\ } & \multicolumn{2}{c}{SF2 std.\ } \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & CPDAG-SHD & Skel.\ F1 & CPDAG-SHD & Skel.\ F1 & CPDAG-SHD & Skel.\ F1 & CPDAG-SHD & Skel.\ F1 \\
+\midrule
+\inputtab{../code/tables/rep_verify500_cpdag.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Strict directed SHD$\downarrow$ and single-thread CPU seconds on $d=500$ paired experiments.}
+\label{tab:verify500dir}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l cc cc cc cc}
+\toprule
+& \multicolumn{2}{c}{ER2 orig.\ } & \multicolumn{2}{c}{ER2 std.\ } & \multicolumn{2}{c}{SF2 orig.\ } & \multicolumn{2}{c}{SF2 std.\ } \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Strict dir.\ SHD & CPU(s) & Strict dir.\ SHD & CPU(s) & Strict dir.\ SHD & CPU(s) & Strict dir.\ SHD & CPU(s) \\
+\midrule
+\inputtab{../code/tables/rep_verify500_dir.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig_verify200.pdf}
+\caption{CPDAG-SHD on original-scale (blue) vs.\ standardized (orange) data at $d=200$ (log scale after adding 1; mean and sample std.\ over 3 seeds).}
+\label{fig:verify}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig_verify500.pdf}
+\caption{CPDAG-SHD on original-scale (blue) vs.\ standardized (orange) data at $d=500$ (log scale after adding 1; mean and std.\ over completed seeds). On SF2, BOSS and DAGMA all time out---no bars shown.}
+\label{fig:verify500}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\section{Ablation and Real-Data Results}
+
+\begin{table}[!htbp]
+\centering
+\caption{OPERA ablations and parameter sensitivity (E7, $d=200$, original scale, seeds 0--2, mean$\pm$sample std.). SHD is directed SHD vs.\ true DAG; time is single-thread CPU seconds.}
+\label{tab:ablation}
+\resizebox{0.84\textwidth}{!}{
+\begin{tabular}{l ccc ccc}
+\toprule
+& \multicolumn{3}{c}{ER2} & \multicolumn{3}{c}{SF2} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Variant & SHD & F1 & CPU(s) & SHD & F1 & CPU(s) \\
+\midrule
+\inputtab{../code/tables/rep_ablation.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Real and semi-synthetic data (E8). Each cell: CPDAG-SHD$\downarrow$ and skeleton F1$\uparrow$. Sachs: one observational dataset; ecoli70 and arth150: 5 seeds each, mean$\pm$sample std. GES and GOLEM each time out twice on arth150 out of 5 runs.}
+\label{tab:real}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l cc cc cc}
+\toprule
+& \multicolumn{2}{c}{Sachs ($d=11$, $n=853$)} & \multicolumn{2}{c}{ecoli70 ($d=46$, $n=1000$)} & \multicolumn{2}{c}{arth150 ($d=107$, $n=1000$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & CPDAG-SHD & Skel.\ F1 & CPDAG-SHD & Skel.\ F1 & CPDAG-SHD & Skel.\ F1 \\
+\midrule
+\inputtab{../code/tables/rep_e8.tex}
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+.env
+.env.*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local agent / scratch
+.omo/
+
+# LaTeX build artifacts (keep .bbl / .pdf / sources)
+*.aux
+*.log
+*.blg
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+*.lof
+*.lot
+
+# Duplicate of report/main.pdf at repo root
+/高维因果发现的性能边界与尺度敏感性.pdf

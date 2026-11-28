@@ -1,0 +1,245 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Andrews et~al.(2023)Andrews, Ramsey, Sanchez-Romero, Camchong, and
+  Kummerfeld]{andrews2023fast}
+Andrews, B., Ramsey, J., Sanchez-Romero, R., Camchong, J., and Kummerfeld, E.
+\newblock Fast scalable and accurate discovery of {DAG}s using the best order
+  score search and grow-shrink trees.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+
+\bibitem[Barab{\'a}si \& Albert(1999)Barab{\'a}si and
+  Albert]{barabasi1999emergence}
+Barab{\'a}si, A.-L. and Albert, R.
+\newblock Emergence of scaling in random networks.
+\newblock \emph{Science}, 286\penalty0 (5439):\penalty0 509--512, 1999.
+
+\bibitem[Bello et~al.(2022)Bello, Aragam, and Ravikumar]{bello2022dagma}
+Bello, K., Aragam, B., and Ravikumar, P.
+\newblock {DAGMA}: Learning {DAG}s via {M}-matrices and a log-determinant
+  acyclicity characterization.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+
+\bibitem[Cai et~al.(2013)Cai, Zhang, and Hao]{cai2013sada}
+Cai, R., Zhang, Z., and Hao, Z.
+\newblock {SADA}: A general framework to support robust causation discovery.
+\newblock In \emph{International Conference on Machine Learning}, pp.\
+  208--216, 2013.
+
+\bibitem[Chen et~al.(2019)Chen, Drton, and Wang]{chen2019causal}
+Chen, W., Drton, M., and Wang, Y.~S.
+\newblock On causal discovery with an equal-variance assumption.
+\newblock \emph{Biometrika}, 106\penalty0 (4):\penalty0 973--980, 2019.
+
+\bibitem[Chickering(2002)]{chickering2002optimal}
+Chickering, D.~M.
+\newblock Optimal structure identification with greedy search.
+\newblock \emph{Journal of Machine Learning Research}, 3:\penalty0 507--554,
+  2002.
+
+\bibitem[Chickering et~al.(2004)Chickering, Heckerman, and
+  Meek]{chickering2004large}
+Chickering, D.~M., Heckerman, D., and Meek, C.
+\newblock Large-sample learning of {B}ayesian networks is {NP}-hard.
+\newblock \emph{Journal of Machine Learning Research}, 5:\penalty0 1287--1330,
+  2004.
+
+\bibitem[Friedman et~al.(2008)Friedman, Hastie, and
+  Tibshirani]{friedman2008sparse}
+Friedman, J., Hastie, T., and Tibshirani, R.
+\newblock Sparse inverse covariance estimation with the graphical lasso.
+\newblock \emph{Biostatistics}, 9\penalty0 (3):\penalty0 432--441, 2008.
+
+\bibitem[Gu \& Zhou(2020)Gu and Zhou]{gu2020learning}
+Gu, J. and Zhou, Q.
+\newblock Learning big {G}aussian {B}ayesian networks: Partition, estimation
+  and fusion.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0
+  (158):\penalty0 1--31, 2020.
+
+\bibitem[Kaiser \& Sipos(2022)Kaiser and Sipos]{kaiser2022unsuitability}
+Kaiser, M. and Sipos, M.
+\newblock Unsuitability of {NOTEARS} for causal graph discovery when dealing
+  with dimensional quantities.
+\newblock \emph{Neural Processing Letters}, 54:\penalty0 1587--1595, 2022.
+
+\bibitem[Kalainathan et~al.(2020)Kalainathan, Goudet, and
+  Dutta]{kalainathan2020causal}
+Kalainathan, D., Goudet, O., and Dutta, R.
+\newblock Causal discovery toolbox: Uncovering causal relationships in
+  {P}ython.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0
+  (37):\penalty0 1--5, 2020.
+
+\bibitem[Kalisch \& B{\"u}hlmann(2007)Kalisch and
+  B{\"u}hlmann]{kalisch2007estimating}
+Kalisch, M. and B{\"u}hlmann, P.
+\newblock Estimating high-dimensional directed acyclic graphs with the
+  {PC}-algorithm.
+\newblock \emph{Journal of Machine Learning Research}, 8:\penalty0 613--636,
+  2007.
+
+\bibitem[Loh \& B{\"u}hlmann(2014)Loh and B{\"u}hlmann]{loh2014high}
+Loh, P.-L. and B{\"u}hlmann, P.
+\newblock High-dimensional learning of linear causal networks via inverse
+  covariance estimation.
+\newblock \emph{Journal of Machine Learning Research}, 15:\penalty0 3065--3105,
+  2014.
+
+\bibitem[Meinshausen \& B{\"u}hlmann(2006)Meinshausen and
+  B{\"u}hlmann]{meinshausen2006high}
+Meinshausen, N. and B{\"u}hlmann, P.
+\newblock High-dimensional graphs and variable selection with the {L}asso.
+\newblock \emph{The Annals of Statistics}, 34\penalty0 (3):\penalty0
+  1436--1462, 2006.
+
+\bibitem[Ng et~al.(2020)Ng, Ghassami, and Zhang]{ng2020role}
+Ng, I., Ghassami, A., and Zhang, K.
+\newblock On the role of sparsity and {DAG} constraints for learning linear
+  {DAG}s.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 2020.
+
+\bibitem[Opgen-Rhein \& Strimmer(2007)Opgen-Rhein and
+  Strimmer]{opgen2007correlation}
+Opgen-Rhein, R. and Strimmer, K.
+\newblock From correlation to causation networks: A simple approximate learning
+  algorithm and its application to high-dimensional plant gene expression data.
+\newblock \emph{BMC Systems Biology}, 1:\penalty0 37, 2007.
+
+\bibitem[Peters \& B{\"u}hlmann(2014)Peters and
+  B{\"u}hlmann]{peters2014identifiability}
+Peters, J. and B{\"u}hlmann, P.
+\newblock Identifiability of {G}aussian structural equation models with equal
+  error variances.
+\newblock \emph{Biometrika}, 101\penalty0 (1):\penalty0 219--228, 2014.
+
+\bibitem[Ramsey et~al.(2017)Ramsey, Glymour, Sanchez-Romero, and
+  Glymour]{ramsey2017million}
+Ramsey, J., Glymour, M., Sanchez-Romero, R., and Glymour, C.
+\newblock A million variables and more: The fast greedy equivalence search
+  algorithm for learning high-dimensional graphical causal models, with an
+  application to functional magnetic resonance images.
+\newblock \emph{International Journal of Data Science and Analytics},
+  3\penalty0 (2):\penalty0 121--129, 2017.
+
+\bibitem[Raskutti \& Uhler(2018)Raskutti and Uhler]{raskutti2018learning}
+Raskutti, G. and Uhler, C.
+\newblock Learning directed acyclic graph models based on sparsest
+  permutations.
+\newblock \emph{Stat}, 7\penalty0 (1):\penalty0 e183, 2018.
+
+\bibitem[Reisach et~al.(2021)Reisach, Seiler, and Weichwald]{reisach2021beware}
+Reisach, A.~G., Seiler, C., and Weichwald, S.
+\newblock Beware of the simulated {DAG}! causal discovery benchmarks may be
+  easy to game.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 2021.
+
+\bibitem[Sachs et~al.(2005)Sachs, Perez, Pe'er, Lauffenburger, and
+  Nolan]{sachs2005causal}
+Sachs, K., Perez, O., Pe'er, D., Lauffenburger, D.~A., and Nolan, G.~P.
+\newblock Causal protein-signaling networks derived from multiparameter
+  single-cell data.
+\newblock \emph{Science}, 308\penalty0 (5721):\penalty0 523--529, 2005.
+
+\bibitem[Sch{\"a}fer \& Strimmer(2005)Sch{\"a}fer and
+  Strimmer]{schafer2005shrinkage}
+Sch{\"a}fer, J. and Strimmer, K.
+\newblock A shrinkage approach to large-scale covariance matrix estimation and
+  implications for functional genomics.
+\newblock \emph{Statistical Applications in Genetics and Molecular Biology},
+  4\penalty0 (1), 2005.
+
+\bibitem[Scutari(2010)]{scutari2010learning}
+Scutari, M.
+\newblock Learning {B}ayesian networks with the bnlearn {R} package.
+\newblock \emph{Journal of Statistical Software}, 35\penalty0 (3):\penalty0
+  1--22, 2010.
+
+\bibitem[Shah et~al.(2025)Shah, DePavia, Hudson, Foster, and
+  Stevens]{shah2025causal}
+Shah, A., DePavia, A.~F., Hudson, N.~C., Foster, I., and Stevens, R.
+\newblock Causal discovery over high-dimensional structured hypothesis spaces
+  with causal graph partitioning.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=FecsgPCOHk}.
+\newblock arXiv:2406.06348.
+
+\bibitem[Shi \& Malik(2000)Shi and Malik]{shi2000normalized}
+Shi, J. and Malik, J.
+\newblock Normalized cuts and image segmentation.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 22\penalty0 (8):\penalty0 888--905, 2000.
+
+\bibitem[Shimizu et~al.(2006)Shimizu, Hoyer, Hyv{\"a}rinen, and
+  Kerminen]{shimizu2006linear}
+Shimizu, S., Hoyer, P.~O., Hyv{\"a}rinen, A., and Kerminen, A.
+\newblock A linear non-{G}aussian acyclic model for causal discovery.
+\newblock \emph{Journal of Machine Learning Research}, 7:\penalty0 2003--2030,
+  2006.
+
+\bibitem[Shimizu et~al.(2011)Shimizu, Inazumi, Sogawa, Hyv{\"a}rinen, Kawahara,
+  Washio, Hoyer, and Bollen]{shimizu2011directlingam}
+Shimizu, S., Inazumi, T., Sogawa, Y., Hyv{\"a}rinen, A., Kawahara, Y., Washio,
+  T., Hoyer, P.~O., and Bollen, K.
+\newblock {DirectLiNGAM}: A direct method for learning a linear non-{G}aussian
+  structural equation model.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 1225--1248,
+  2011.
+
+\bibitem[Spirtes et~al.(2000)Spirtes, Glymour, and
+  Scheines]{spirtes2000causation}
+Spirtes, P., Glymour, C., and Scheines, R.
+\newblock \emph{Causation, Prediction, and Search}.
+\newblock MIT Press, 2nd edition, 2000.
+
+\bibitem[Teyssier \& Koller(2005)Teyssier and Koller]{teyssier2005ordering}
+Teyssier, M. and Koller, D.
+\newblock Ordering-based search: A simple and effective algorithm for learning
+  {B}ayesian networks.
+\newblock In \emph{Proceedings of the Twenty-First Conference on Uncertainty in
+  Artificial Intelligence}, pp.\  584--590, 2005.
+
+\bibitem[Tsamardinos et~al.(2006)Tsamardinos, Brown, and
+  Aliferis]{tsamardinos2006max}
+Tsamardinos, I., Brown, L.~E., and Aliferis, C.~F.
+\newblock The max-min hill-climbing {B}ayesian network structure learning
+  algorithm.
+\newblock \emph{Machine Learning}, 65\penalty0 (1):\penalty0 31--78, 2006.
+
+\bibitem[Uhler et~al.(2013)Uhler, Raskutti, B{\"u}hlmann, and
+  Yu]{uhler2013geometry}
+Uhler, C., Raskutti, G., B{\"u}hlmann, P., and Yu, B.
+\newblock Geometry of the faithfulness assumption in causal inference.
+\newblock \emph{The Annals of Statistics}, 41\penalty0 (2):\penalty0 436--463,
+  2013.
+
+\bibitem[Zhang et~al.(2021)Zhang, Zhu, Kalander, Ng, Ye, Chen, and
+  Pan]{zhang2021gcastle}
+Zhang, K., Zhu, S., Kalander, M., Ng, I., Ye, J., Chen, Z., and Pan, L.
+\newblock {gCastle}: A {P}ython toolbox for causal discovery.
+\newblock \emph{arXiv preprint arXiv:2111.15155}, 2021.
+
+\bibitem[Zheng et~al.(2018)Zheng, Aragam, Ravikumar, and Xing]{zheng2018dags}
+Zheng, X., Aragam, B., Ravikumar, P., and Xing, E.~P.
+\newblock {DAG}s with {NO TEARS}: Continuous optimization for structure
+  learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~31, 2018.
+
+\bibitem[Zheng et~al.(2024)Zheng, Huang, Chen, Ramsey, Gong, Cai, Shimizu,
+  Spirtes, and Zhang]{zheng2024causallearn}
+Zheng, Y., Huang, B., Chen, W., Ramsey, J., Gong, M., Cai, R., Shimizu, S.,
+  Spirtes, P., and Zhang, K.
+\newblock Causal-learn: Causal discovery in {P}ython.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0
+  (60):\penalty0 1--8, 2024.
+
+\end{thebibliography}

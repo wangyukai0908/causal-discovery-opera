@@ -1,0 +1,55 @@
+\section{OPERA: Overlapping Divide-and-Conquer under Equal Variance}
+\label{sec:method}
+
+In \cref{sec:boundary}, the per-iteration cost of global continuous optimization grows superlinearly in $d$, while non-overlapping partitioning (Part-DAGMA) discards edges across blocks. OPERA (\textbf{O}verlapping \textbf{P}artition, local \textbf{E}stimation, \textbf{R}econciliation and \textbf{A}djustment) is an engineering design targeting both issues: subproblems remain small but overlap via Markov blankets; after merging, a global order search is run on a sparse candidate graph. Its orientation decisions rely on an equal-variance assumption and apply only to data on the original scale with comparable noise variances (\cref{sec:scale}). The overall pipeline is given in \cref{alg:opera}. Relative to existing divide-and-conquer methods, we treat only two details as novel in this work: ``core ownership'' voting for merging, and equal-variance order search restricted to the superstructure; overlapping extension itself is not new---\citet{shah2025causal} likewise extend partitions along the superstructure and provide consistency guarantees at the equivalence-class level.
+
+\subsection{Superstructure and Balanced Partitioning}
+Let the moral graph be $\mathcal{M}$. The neighbors of variable $j$ in $\mathcal{M}$ form its Markov blanket $\MB(j)$, including parents, children, and spouses. Under a linear Gaussian model, $i$ and $j$ are adjacent in $\mathcal{M}$ if and only if the partial correlation $\rho_{ij\cdot\text{rest}}\neq0$ (under faithfulness). When $n>d+10$, we compute all partial correlations from the sample precision matrix and obtain an estimate $\hat{\mathcal{M}}$ via Fisher-$z$ tests ($\alpha=0.05$); when $n\le d+10$ we instead use per-node LassoLarsIC neighborhood selection\citep{meinshausen2006high} and take the union. This step requires only one $d\times d$ inversion and takes under one second at $d=1000$. We use a relatively loose $\alpha$ because the superstructure only delimits the search region; missed edges are harder to recover than spurious ones.
+
+We then apply recursive spectral bisection on $\hat{\mathcal{M}}$ with weights $|\hat\rho_{ij}|$\citep{shi2000normalized}: sort by the Fiedler vector of the normalized Laplacian and seek a cut with minimum normalized cut among split positions between 30\% and 70\%, keeping both sides balanced in size; we recurse until each block has at most $s$ variables (default $s=40$). Isolated small connected components are merged via first-fit bin packing.
+
+\subsection{Overlapping Extension and Local Learning}
+For each core block $C_a$, we add all its neighbors in $\hat{\mathcal{M}}$ to form the extended block $C_a^+=C_a\cup N_{\hat{\mathcal{M}}}(C_a)$; if the size exceeds $2.5s$, we retain the strongest neighbors by connection strength to the core. The rationale is that for any core variable $j\in C_a$, if $\hat{\mathcal{M}}$ is correct then $\MB(j)\subseteq C_a^+$. When learning on $C_a^+$, marginalized variables lie outside $\MB(j)$ and thus do not induce spurious edges at $j$; edges among boundary variables of the extended block lack full Markov blankets and are unreliable. Each extended block runs a local learner---by default DAGMA with half the usual iterations, or BOSS as an alternative. Subproblems are independent and may run in parallel.
+
+\subsection{Core-Ownership Voting and Acyclic Merge}
+Subproblem $a$ votes only on edges with at least one endpoint in $C_a$; vote weight is the local estimate $|\hat W_{ij}|$ (1 for BOSS). The same directed edge may receive votes from two blocks; we keep the orientation with more votes and set confidence to the vote difference. Edges are inserted in descending confidence; an insertion that creates a cycle is skipped. The result is an acyclic merged graph $\hat G_0$. This rule excludes the least trustworthy part of local learning---edges among boundary variables. We did not run an ``all-vote'' ablation, so we do not claim this rule is necessarily superior.
+
+\subsection{Global Adjustment}
+Orientation errors in the merged graph arise mainly from cross-block variable pairs. The adjustment step searches over variable orders $\pi$ on the candidate graph $\mathcal{A}=\hat{\mathcal{M}}\cup \mathrm{skel}(\hat G_0)$. Given $\pi$, the parent set of node $j$ is chosen only from $\mathcal{A}$-neighbors that precede $j$ in $\pi$. Scoring uses an equal-variance Gaussian likelihood with a BIC penalty:
+\begin{equation}
+S(\pi)=\frac{n}{2\hat\sigma^2}\sum_{j=1}^d \hat v_j\big(\hat\Pa_\pi(j)\big)+\frac{\log n}{2}\sum_{j}\big(|\hat\Pa_\pi(j)|+1\big),
+\label{eq:ev}
+\end{equation}
+where $\hat v_j(P)$ is the residual variance of $X_j$ regressed on $X_P$, and $\hat\sigma^2$ is the mean of residual variances across nodes, updated after each sweep. Unlike ordinary BIC, \cref{eq:ev} can distinguish different orders within the same equivalence class under equal variance\citep{peters2014identifiability,loh2014high}. If data are standardized and equal variance no longer holds, \cref{eq:ev} can be replaced by BIC with per-node variances (OPERA-NV), in which case only equivalence-class recovery is expected.
+
+Search uses insertion moves: move variable $v$ immediately before or after one of its $\mathcal{A}$-neighbors (other positions are score-equivalent). A move changes only the predecessor sets of $v$ and the neighbors it crosses, so only a few local terms need re-evaluation. Local parent sets are selected by forward--backward greedy search; residual-variance changes for all candidates are computed at once via rank-one updates and cached by $(j,\text{parent set})$. The initial order is whichever of two candidates yields lower \cref{eq:ev} score: a topological order of $\hat G_0$ (ties broken by increasing marginal variance), or sorting by marginal variance alone.
+
+Given $\pi$, each node is regressed on \emph{all} predecessors with adaptive LassoLarsIC and thresholded at 0.3 to obtain $\hat W$. This step can recover weak edges missed by the superstructure. Finally, $\mathrm{skel}(\hat W)$ is merged into $\mathcal{A}$, and we run another round of search and regression from the current $\pi$.
+
+\begin{algorithm}[t]
+\caption{OPERA}
+\label{alg:opera}
+\begin{algorithmic}[1]
+\REQUIRE Data $\mathbf{X}\in\mathbb{R}^{n\times d}$, block size $s$, local learner $\mathcal{L}$
+\ENSURE Weighted adjacency matrix $\hat W$
+\STATE $\hat{\mathcal{M}}\leftarrow$ partial-correlation Fisher-$z$ test (or neighborhood selection)
+\STATE $\{C_a\}\leftarrow$ recursive balanced spectral bisection on $\hat{\mathcal{M}}$, $|C_a|\le s$
+\FOR{each $a$ (parallelizable)}
+\STATE $C_a^+\leftarrow C_a\cup N_{\hat{\mathcal{M}}}(C_a)$; $\hat W^{(a)}\leftarrow\mathcal{L}(\mathbf{X}_{C_a^+})$
+\STATE For edges $i\to j$ with $i\in C_a$ or $j\in C_a$, accumulate vote $|\hat W^{(a)}_{ij}|$
+\ENDFOR
+\STATE $\hat G_0\leftarrow$ greedy acyclic insertion by confidence after directional voting, skip cyclic edges
+\STATE $\mathcal{A}\leftarrow\hat{\mathcal{M}}\cup\mathrm{skel}(\hat G_0)$; $\pi\leftarrow$ lower-scoring of two initial orders
+\FOR{$r=1,2$}
+\STATE $\pi\leftarrow$ minimize \cref{eq:ev} on $\mathcal{A}$ via insertion moves
+\STATE $\hat W\leftarrow$ adaptive LassoLarsIC of each node on all predecessors
+\STATE $\mathcal{A}\leftarrow\mathcal{A}\cup\mathrm{skel}(\hat W)$
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Complexity.} The superstructure step is $O(nd^2+d^3)$ with a small constant. With $K\approx d/s$ subproblems and extended block size $m\le2.5s$, local DAGMA costs $K\cdot O(T m^3)$, linear in $d$, versus $O(Td^3)$ for global DAGMA. Adjustment cost depends on the maximum degree $\Delta$ of $\mathcal{A}$: one insertion move is about $O(\Delta\cdot\Delta^3)$ and is not tied directly to $d$. Hub nodes in scale-free graphs increase $\Delta$, which is why OPERA is slower on SF than ER graphs. This analysis also implies that when the superstructure is sufficiently sparse, adjustment alone is already cheap; whether the local stage is worth its extra cost must be answered empirically (\cref{sec:vsrefine}).
+
+\subsection{Baseline: Global Adjustment Only (RefineOnly)}
+\label{sec:refineonly}
+Because OPERA ends with global search, we must ask whether partitioning, local learning, and merging actually help. We implement a RefineOnly baseline (\texttt{skip\_local=True} in code): estimate the same superstructure $\hat{\mathcal{M}}$ as OPERA (same $\alpha$ and marginal-correlation supplementation), skip partitioning, local learning, and merging (these three steps contribute zero time), and start from a variance-based order (EV-var) or a random order (EV-rand) on $\hat{\mathcal{M}}$ with the same score, two rounds of search, and the same final regression. The only difference is that OPERA's candidate graph also unions the skeleton of $\hat G_0$ and may use a topological order of $\hat G_0$ as an initial order. Replacing the score with NV yields RefineOnly-NV. If RefineOnly matches OPERA in accuracy and is faster, the local stage is unnecessary in that setting.
